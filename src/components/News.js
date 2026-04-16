@@ -15,7 +15,7 @@ export class News extends Component {
         category: PropTypes.string,
     }
 
-    apiKey = "18d3293b11424421afddb33aaed8039f";
+    apiKey = "";//apply your api key from https://newsapi.org/
 
     constructor(){
         super();
@@ -36,7 +36,7 @@ export class News extends Component {
         console.log(parsedData); 
 
         this.setState({
-            articles: parsedData.sources,   // ✅ CHANGED
+            articles: parsedData.sources, 
             totalResults: parsedData.sources.length,
             loading: false
         })
@@ -64,7 +64,7 @@ export class News extends Component {
                         return (
                             <div className="col-md-4" key={element.id}>
                                 <NewsItem 
-                                    title={element.name}   // ✅ CHANGED
+                                    title={element.name} 
                                     description={element.description} 
                                     imageUrl={null} 
                                     newsUrl={element.url}
